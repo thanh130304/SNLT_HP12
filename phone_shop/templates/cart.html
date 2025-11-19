@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Giỏ hàng</h2>
+<form id="cart-form" method="POST" action="{{ url_for('cart') }}">
+<table class="table table-striped" id="cart-table">
+  <thead>
+    <tr>
+      <th>Ảnh</th>
+      <th>Tên máy</th>
+      <th>Giá</th>
+      <th>Số lượng</th>
+      <th>Subtotal</th>
+      <th>Xóa</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr data-cart-id="{{ item['cart_id'] }}">
+      <td><img src="{{ url_for('static', filename=item['image']) }}" class="img-thumbnail"></td>
+      <td>{{ item['name'] }}</td>
+      <td class="price">{{ item['price'] }}</td>
+      <td class="quantity">{{ item['quantity'] }}</td>
+      <td class="subtotal">{{ item['price'] * item['quantity'] }}</td>
+      <td><button type="button" class="btn btn-danger btn-sm remove-btn">Xóa</button></td>
+    </tr>
+    {% endfor %}
+    <tr>
+      <td colspan="4" class="text-end"><strong>Tổng cộng:</strong></td>
+      <td colspan="2" id="total">0</td>
+    </tr>
+  </tbody>
+</table>
+<button type="submit" class="btn btn-success" id="checkout-btn">Thanh toán</button>
+</form>
+{% endblock %}

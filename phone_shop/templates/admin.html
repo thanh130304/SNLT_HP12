@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Quản lý sản phẩm</h2>
+
+<form method="POST" enctype="multipart/form-data" class="mb-4">
+  <div class="row">
+    <div class="col-md-2 mb-2">
+      <input type="text" name="name" class="form-control" placeholder="Tên máy" value="{{ product_to_edit['name'] if product_to_edit else '' }}" required>
+    </div>
+    <div class="col-md-2 mb-2">
+      <input type="text" name="category" class="form-control" placeholder="Phân loại" value="{{ product_to_edit['category'] if product_to_edit else '' }}" required>
+    </div>
+    <div class="col-md-2 mb-2">
+      <input type="number" name="price" class="form-control" placeholder="Giá tiền" value="{{ product_to_edit['price'] if product_to_edit else '' }}" required>
+    </div>
+    <div class="col-md-2 mb-2">
+      <input type="number" name="quantity" class="form-control" placeholder="Số lượng" value="{{ product_to_edit['quantity'] if product_to_edit else '' }}" required>
+    </div>
+    <div class="col-md-2 mb-2">
+      <input type="file" name="image" class="form-control">
+      {% if product_to_edit %}
+        <input type="hidden" name="current_image" value="{{ product_to_edit['image'] }}">
+      {% endif %}
+    </div>
+    {% if product_to_edit %}
+      <input type="hidden" name="edit_id" value="{{ product_to_edit['id'] }}">
+    {% endif %}
+    <div class="col-md-2 mb-2">
+      <button type="submit" class="btn btn-primary w-100">{{ 'Cập nhật' if product_to_edit else 'Thêm' }}</button>
+    </div>
+  </div>
+</form>
+
+<table class="table table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>Tên máy</th>
+      <th>Phân loại</th>
+      <th>Giá tiền</th>
+      <th>Số lượng</th>
+      <th>Ảnh</th>
+      <th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in products %}
+    <tr>
+      <td>{{ p['name'] }}</td>
+      <td>{{ p['category'] }}</td>
+      <td>{{ p['price'] }}</td>
+      <td>{{ p['quantity'] }}</td>
+      <td><img src="{{ url_for('static', filename=p['image']) }}" class="img-thumbnail"></td>
+      <td>
+        <a href="{{ url_for('admin', edit=p['id']) }}" class="btn btn-warning btn-sm">Sửa</a>
+        <a href="{{ url_for('admin', delete=p['id']) }}" class="btn btn-danger btn-sm delete-btn">Xóa</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

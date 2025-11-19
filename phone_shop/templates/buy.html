@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Danh sách điện thoại</h2>
+<table class="table table-striped" id="buy-table">
+  <thead>
+    <tr>
+      <th>Ảnh</th>
+      <th>Tên máy</th>
+      <th>Phân loại</th>
+      <th>Giá</th>
+      <th>Số lượng còn lại</th>
+      <th>Chọn số lượng</th>
+      <th>Thêm vào giỏ hàng</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for product in products %}
+    <tr data-product-id="{{ product.id }}">
+      <td><img src="{{ url_for('static', filename=product.image) }}" class="img-thumbnail"></td>
+      <td>{{ product.name }}</td>
+      <td>{{ product.category }}</td>
+      <td class="price">{{ product.price }}</td>
+      <td class="quantity-available">{{ product.quantity }}</td>
+      <td>
+        <input type="number" min="1" max="{{ product.quantity }}" value="1" class="form-control qty-input" style="width:70px;">
+      </td>
+      <td>
+        <button type="button" class="btn btn-primary add-cart-btn">Thêm vào giỏ hàng</button>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

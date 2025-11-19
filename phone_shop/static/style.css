@@ -1,0 +1,109 @@
+/* --- Reset cơ bản --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background-color: #66BFA6 !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #fff !important;
+}
+
+/* --- Buttons --- */
+.btn {
+    transition: all 0.3s ease;
+    border-radius: 5px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* --- Tables --- */
+table {
+    width: 100%;
+    border-collapse: collapse !important; /* vuông góc hẳn */
+    background-color: #fff;
+    margin-bottom: 1rem;
+}
+
+table th, table td {
+    border: 1px solid #66BFA6; /* viền xanh rõ ràng */
+    padding: 6px 10px; /* padding hợp lý */
+    text-align: center;
+    vertical-align: middle;
+}
+
+thead {
+    background-color: #66BFA6 !important; /* header xanh */
+    color: #fff !important;
+    font-weight: bold;
+}
+
+tbody tr:hover {
+    background-color: #e2f3ee;
+    transition: 0.2s;
+}
+
+/* --- Images --- */
+img.img-thumbnail {
+    width: 80px;
+    height: auto;
+    border-radius: 5px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+img.img-thumbnail:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* --- Forms --- */
+form input, form select {
+    border-radius: 5px;
+    border: 1px solid #ced4da;
+    padding: 0.5rem 0.75rem;
+    transition: all 0.3s;
+}
+
+form input:focus, form select:focus {
+    outline: none;
+    border-color: #198754;
+    box-shadow: 0 0 5px rgba(25,135,84,0.5);
+}
+
+/* --- Alerts --- */
+.alert {
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+/* --- Cart page --- */
+.cart-summary {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #198754;
+    text-align: right;
+    margin-top: 10px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    img.img-thumbnail { width: 60px; }
+    table th, table td { padding: 4px 6px; font-size: 0.8rem; }
+    .navbar-brand { font-size: 1.2rem; }
+}
